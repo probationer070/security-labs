@@ -1,4 +1,0 @@
-alice: 4
-bob: 3
-carol: 1
-rukas: 1
