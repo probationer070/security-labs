@@ -77,11 +77,11 @@ def main() -> None:
     print(f"Error: host must be one of {ALLOWED_TARGETS} (got '{args.host}')", file=sys.stderr)
     sys.exit(1)
   
-  start = time.perf_counter()
-  if wokers := args.workers < 1 or args.workers > 100:
+  if not 1 <= args.workers <= 100:
     print(f"Error: workers must be >= 1 and <= 100 (got {args.workers})", file=sys.stderr)
     sys.exit(1)
-  
+
+  start = time.perf_counter()
   with ThreadPoolExecutor(max_workers=args.workers) as executor:
     futures = []
     for port in ports:
