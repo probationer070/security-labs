@@ -7,6 +7,8 @@ venv/
 *.tfstate
 *.tfstate.*
 *.tfvars
+tfplan
+*.tfplan
 
 # 비밀 값
 .env
